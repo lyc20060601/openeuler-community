@@ -89,10 +89,10 @@ def make_template_file_data_and_write(sig_name, sig_path, owners_path):
     for root, dirs, files in os.walk(sig_path):
         if len(dirs) == 0:
             if len(files) == 0:
-                break
+                continue
             for f in files:
-                if root.count("/") > 2 and f.endswith(".yaml"):
-                    repos.append(root.split("/")[-2] + '/' + f.split(".yaml")[0])
+                if len(os.path.relpath(root, sig_path).split(os.sep)) >= 2 and f.endswith(".yaml"):
+                    repos.append(os.path.basename(os.path.dirname(root)) + '/' + os.path.splitext(f)[0])
                 else:
                     continue
     if len(repos) == 0:
